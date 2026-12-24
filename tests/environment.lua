@@ -315,6 +315,7 @@ function new_woodie(...)
     w.components.inventory = setmetatable({
         itemslots = {}, equipslots = {},
         GetOverflowContainer = function() end,
+        GetEquippedItem = function(self, slot) return self.equipslots[slot] end,
         RemoveItem = function(_, item)
             item.stack = item.stack - 1
             return new_entity(item.prefab)
