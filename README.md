@@ -60,9 +60,9 @@ About flying with Weregoose Mastery:
 
 | Skill | Base game | This mod |
 |---|---|---|
-| **Improved Shovel** | - | **New.** Lucy can dig. Chopping down a tree with her also digs up the stump. |
-| **Improved Pickaxe** | - | **New.** Lucy can mine, at 150% effectiveness. |
-| **Improved Spear** | - | **New.** Lucy deals triple damage: 40.8 instead of 13.6. A Spear deals 34. |
+| **Lucy the Shovel** | - | **New.** Lucy can dig. Chopping down a tree with her also digs up the stump. |
+| **Lucy the Pickaxe** | - | **New.** Lucy can mine, at 150% effectiveness. |
+| **Lucy the Spear** | - | **New.** Lucy deals triple damage: 40.8 instead of 13.6. A Spear deals 34. |
 | **Quick Picker** | Three skills (I, II and III) | One skill with the effect of the old III. |
 | **Treeguard Feller** | Two skills (I and II) | One skill with the effect of both: double damage to Treeguards. Requires Quick Picker. |
 | **Treeguard Feller II** | Called Treeguard Feller III | Only the name changed. Still unlocks the Treeguard Idol. |

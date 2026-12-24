@@ -2,16 +2,16 @@ local STRINGS    = GLOBAL.STRINGS
 local EQUIPSLOTS = GLOBAL.EQUIPSLOTS
 local ACTIONS    = GLOBAL.ACTIONS
 
--- Lucy's tool skills: Improved Shovel, Improved Pickaxe and Improved Spear.
-STRINGS.SKILLTREE.WOODIE.WOODIE_HUMAN_LUCY_REVENGE_TITLE = "Improved Shovel"
+-- Lucy's tool skills: Lucy the Shovel, Lucy the Pickaxe and Lucy the Spear.
+STRINGS.SKILLTREE.WOODIE.WOODIE_HUMAN_LUCY_REVENGE_TITLE = "Lucy the Shovel"
 STRINGS.SKILLTREE.WOODIE.WOODIE_HUMAN_LUCY_REVENGE_DESC  =
     "Lucy gains the ability to dig. Chopping down a tree with Lucy instantly digs up the stump as well."
 
-STRINGS.SKILLTREE.WOODIE.WOODIE_HUMAN_LUCY_EFFECTIVENESS_TITLE = "Improved Pickaxe"
+STRINGS.SKILLTREE.WOODIE.WOODIE_HUMAN_LUCY_EFFECTIVENESS_TITLE = "Lucy the Pickaxe"
 STRINGS.SKILLTREE.WOODIE.WOODIE_HUMAN_LUCY_EFFECTIVENESS_DESC  =
     "Lucy gains the ability to mine. She does so at 150% effectiveness."
 
-STRINGS.SKILLTREE.WOODIE.WOODIE_HUMAN_LUCY_UTILITY_TITLE = "Improved Spear"
+STRINGS.SKILLTREE.WOODIE.WOODIE_HUMAN_LUCY_UTILITY_TITLE = "Lucy the Spear"
 STRINGS.SKILLTREE.WOODIE.WOODIE_HUMAN_LUCY_UTILITY_DESC  =
     "Lucy deals triple the damage, making it slightly more effective than a Spear."
 

@@ -184,7 +184,7 @@ local function new_stump(prefab)
     return stump
 end
 
-T["Improved Shovel digs up the stump, but only with Lucy and the skill"] = function()
+T["Lucy the Shovel digs up the stump, but only with Lucy and the skill"] = function()
     for _, case in ipairs({
         { true, true, "woodie_human_lucy_revenge", "CHOP" },
         { nil, true, "none", "CHOP" },
@@ -201,7 +201,7 @@ T["Improved Shovel digs up the stump, but only with Lucy and the skill"] = funct
     end
 end
 
-T["Improved Shovel digs up the stump of a cave banana tree after it falls"] = function()
+T["Lucy the Shovel digs up the stump of a cave banana tree after it falls"] = function()
     local w = new_woodie("woodie_human_lucy_revenge")
     new_lucy(w):Equip()
     local tree, stump, other = new_entity("cave_banana_tree"), new_stump("cave_banana_stump"), new_stump("evergreen")
