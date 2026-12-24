@@ -364,6 +364,19 @@ local ACTIONS_MAP_REMAP  = GLOBAL.ACTIONS_MAP_REMAP
 
 local function ArriveAnywhere() return true end
 
+-- Same rules as vanilla's random flight (CanTeleportLinkFromPoint in woodie.lua).
+local function CanFlyTo(doer, pos)
+    local map = GLOBAL.TheWorld.Map
+    if not map:IsLandTileAtPoint(pos.x, 0, pos.z) then return false end
+    -- The server decides on the rest; it runs the same check again for clients.
+    if not GLOBAL.TheWorld.ismastersim then return true end
+
+    local x, y, z = doer.Transform:GetWorldPosition()
+    return GLOBAL.IsTeleportLinkingPermittedFromPoint(x, y, z)
+        and GLOBAL.IsTeleportLinkingPermittedFromPoint(pos.x, 0, pos.z)
+        and not map:NodeAtPointHasTag(pos.x, 0, pos.z, "nocavein")
+end
+
 local UseWereFormSkillMap = Action({
     priority          = 10,
     rmb               = true,
@@ -394,9 +407,12 @@ AddAction(UseWereFormSkillMap)
 -- registered internally as "wilson" (see SGwilson.lua's closing
 -- `StateGraph("wilson", ...)`), which already has this exact deststate
 -- ("weregoose_takeoff_pre") wired up for vanilla's own USE_WEREFORM_SKILL.
-AddStategraphActionHandler("wilson", ActionHandler(ACTIONS.USE_WEREFORM_SKILL_MAP, function(inst)
-    return inst:HasTag("weregoose") and "weregoose_takeoff_pre" or nil
-end))
+-- "wilson_client" is its counterpart on clients and has the same state.
+for _, stategraph in ipairs({ "wilson", "wilson_client" }) do
+    AddStategraphActionHandler(stategraph, ActionHandler(ACTIONS.USE_WEREFORM_SKILL_MAP, function(inst)
+        return inst:HasTag("weregoose") and "weregoose_takeoff_pre" or nil
+    end))
+end
 
 ACTIONS_MAP_REMAP[ACTIONS.USE_WEREFORM_SKILL.code] = function(act, targetpos)
     local doer = act.doer
@@ -404,6 +420,7 @@ ACTIONS_MAP_REMAP[ACTIONS.USE_WEREFORM_SKILL.code] = function(act, targetpos)
 
     local stu = doer.components.skilltreeupdater
     if not (stu and stu:IsActivated("woodie_curse_goose_mastery")) then return nil end
+    if not CanFlyTo(doer, targetpos) then return nil end
 
     return BufferedAction(doer, nil, ACTIONS.USE_WEREFORM_SKILL_MAP, act.invobject, targetpos)
 end
