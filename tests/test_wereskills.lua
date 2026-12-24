@@ -139,6 +139,24 @@ T["Water-Repellent Transformations works in every were-form, also when revived"]
     end
 end
 
+T["foraging takes one item at a time and reports it to a minigame"] = function()
+    local w = new_were("woodie_curse_beaver_2")
+    local cheated, given
+    w.components.inventory.GiveItem = function(_, item) given = item end
+    w.components.minigame_participator = { GetMinigame = function()
+        return { PushEvent = function(_, event, data) cheated = event == "pickupcheat" and data.item end }
+    end }
+    local item, single = new_entity("goldnugget"), new_entity("goldnugget")
+    item.GetPosition = function() return Vector3(0, 0, 0) end
+    item.components.stackable = { Get = function() return single end }
+    fake.FindPickupableItem = function() return item end
+    fake.SpawnPrefab = function() return { Transform = { SetPosition = function() end } } end
+    w:Become("Werebeaver")
+    w.periodic(w)
+    assert_equal(given, single, "given")
+    assert_equal(cheated, item, "reported")
+end
+
 T["Safe-r Transformation makes mobs forget Woodie for a while"] = function()
     for _, skill in ipairs({ "woodie_curse_safer_transform", "none" }) do
         local w, mob = new_were(skill), new_entity("hound")

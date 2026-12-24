@@ -34,6 +34,13 @@ local function BeaverLazyForagePickup(inst)
     local item = FindPickupableItem(inst, TUNING.SKILLS.WOODIE.BEAVER_LAZY_FORAGE_RANGE, false)
     if item == nil then return end
 
+    -- Same as vanilla's The Lazy Forager: the Pig King notices when you cheat in his minigame.
+    local participator = inst.components.minigame_participator
+    local minigame = participator and participator:GetMinigame()
+    if minigame then
+        minigame:PushEvent("pickupcheat", { cheater = inst, item = item })
+    end
+
     SpawnPrefab("sand_puff").Transform:SetPosition(item.Transform:GetWorldPosition())
 
     if item.components.trap ~= nil then
