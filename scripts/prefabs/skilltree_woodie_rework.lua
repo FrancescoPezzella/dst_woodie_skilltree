@@ -48,7 +48,7 @@ local function CreateRemoveTagFn(tag)
 end
 
 local function CustomIcon(tex_name)
-    local atlas = "images/" .. tex_name .. ".xml"
+    local atlas = "images/skilltree/" .. tex_name .. ".xml"
     local tex   = tex_name .. ".tex"
     return {
         init = function(button, root, fromfrontend, prefabname, activatedskills)

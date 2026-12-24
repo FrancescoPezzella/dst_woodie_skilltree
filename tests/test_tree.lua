@@ -24,7 +24,7 @@ T["assets exist and custom icons are declared"] = function()
     local source = read_mod("scripts/prefabs/skilltree_woodie_rework.lua")
     for icon in source:gmatch('CustomIcon%("([^"]+)"%)') do
         for _, ext in ipairs({ ".tex", ".xml" }) do
-            assert(paths["images/" .. icon .. ext], "not in Assets: " .. icon .. ext)
+            assert(paths["images/skilltree/" .. icon .. ext], "not in Assets: " .. icon .. ext)
         end
     end
 end

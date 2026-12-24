@@ -4,11 +4,13 @@
 # ///
 """Test runner for the mod. Usage, from the mod folder:
 
-    uv run tests/run.py
+    uv run tests/run.py              run all tests
+    uv run tests/run.py --snapshot   record the current behavior again
 
 The tests run in Lua 5.1 and read vanilla code straight from scripts.zip.
 If the mod is not inside the DST mods folder, set DST_SCRIPTS to the path of scripts.zip.
 """
+import difflib
 import os
 import re
 import struct
@@ -22,6 +24,7 @@ import lupa.lua51 as lupa
 TESTS = Path(__file__).resolve().parent
 MOD = TESTS.parent
 ZIP = Path(os.environ.get("DST_SCRIPTS", MOD.parent.parent / "data/databundles/scripts.zip"))
+SNAPSHOT = TESTS / "snapshot.txt"
 ENCODING = "latin-1"  # preserves every byte, even in odd vanilla strings
 
 vanilla = zipfile.ZipFile(ZIP)
@@ -131,8 +134,19 @@ def test_globals():
     assert not errors, "\n".join(errors)
 
 
+def test_snapshot():
+    """Strings, tuning, assets, hooks, actions and the tree stay the same."""
+    new = new_lua().eval("snapshot()")
+    if "--snapshot" in sys.argv:
+        SNAPSHOT.write_bytes(new.encode(ENCODING))
+    old = SNAPSHOT.read_bytes().decode(ENCODING).replace("\r\n", "\n")
+    diff = list(difflib.unified_diff(
+        old.splitlines(), new.splitlines(), "recorded", "now", lineterm="", n=0))
+    assert not diff, "\n".join(diff)
+
+
 def main():
-    tests = [("globals", test_globals)]
+    tests = [("globals", test_globals), ("snapshot", test_snapshot)]
     for path in sorted(TESTS.glob("test_*.lua")):
         try:
             lua = new_lua()
