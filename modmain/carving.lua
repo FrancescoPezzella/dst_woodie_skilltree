@@ -5,6 +5,7 @@ TUNING.WALKING_STICK_SPEED_MULT        = 1.2
 
 GLOBAL.MATERIALS.HARDWOODHAT = "hardwoodhat"
 local HARDWOODHAT_REPAIR_PERCENT = 0.5
+local HARDWOODHAT_REPAIR_TAG     = "health_" .. GLOBAL.MATERIALS.HARDWOODHAT
 
 AddComponentPostInit("repairable", function(self)
     local orig_Repair = self.Repair
@@ -13,10 +14,7 @@ AddComponentPostInit("repairable", function(self)
             return orig_Repair(self, doer, repair_item)
         end
 
-        local repairer = repair_item.components.repairer
-        if not repairer or repairer.repairmaterial ~= GLOBAL.MATERIALS.HARDWOODHAT then
-            return false
-        end
+        if not repair_item:HasTag(HARDWOODHAT_REPAIR_TAG) then return false end
 
         local armor = self.inst.components.armor
         if armor == nil or armor:GetPercent() >= 1 then
@@ -52,12 +50,10 @@ AddPrefabPostInit("woodcarvedhat", function(inst)
     RefreshRepairable(inst)
 end)
 
+-- Logs keep vanilla's repair material, or they would no longer repair walls and boats.
+-- With this extra tag the game also offers them for the hat.
 AddPrefabPostInit("log", function(inst)
     if not GLOBAL.TheWorld.ismastersim then return end
 
-    if not inst.components.repairer then
-        inst:AddComponent("repairer")
-    end
-    inst.components.repairer.repairmaterial = GLOBAL.MATERIALS.HARDWOODHAT
-    inst.components.repairer.healthrepairpercent = 0.0001
+    inst:AddTag(HARDWOODHAT_REPAIR_TAG)
 end)

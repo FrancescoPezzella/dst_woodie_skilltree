@@ -70,13 +70,29 @@ for _, stategraph in ipairs({ "wilson", "wilson_client" }) do
     end))
 end
 
+local function HasMapFlight(inst)
+    local stu = inst.components.skilltreeupdater
+    return inst:HasTag("weregoose") and stu ~= nil and stu:IsActivated("woodie_curse_goose_mastery")
+end
+
 ACTIONS_MAP_REMAP[ACTIONS.USE_WEREFORM_SKILL.code] = function(act, targetpos)
     local doer = act.doer
-    if doer == nil or not doer:HasTag("weregoose") then return nil end
+    if doer == nil or not HasMapFlight(doer) or not CanFlyTo(doer, targetpos) then return nil end
 
-    local stu = doer.components.skilltreeupdater
-    if not (stu and stu:IsActivated("woodie_curse_goose_mastery")) then return nil end
-    if not CanFlyTo(doer, targetpos) then return nil end
-
-    return BufferedAction(doer, nil, ACTIONS.USE_WEREFORM_SKILL_MAP, act.invobject, targetpos)
+    local flight = BufferedAction(doer, nil, ACTIONS.USE_WEREFORM_SKILL_MAP, act.invobject, targetpos)
+    -- Vanilla's Weregoose shows the text of the random flight for every action.
+    flight.GetActionString = function() return UseWereFormSkillMap.str, true end
+    return flight
 end
+
+-- With a controller the Weregoose has no right click action, but the map needs one to remap.
+AddComponentPostInit("playeractionpicker", function(self)
+    local orig_GetRightClickActions = self.GetRightClickActions
+    self.GetRightClickActions = function(self, position, ...)
+        local actions = orig_GetRightClickActions(self, position, ...)
+        if #actions == 0 and self.inst.checkingmapactions and not self.disable_right_click and HasMapFlight(self.inst) then
+            return self:SortActionList({ ACTIONS.USE_WEREFORM_SKILL }, position)
+        end
+        return actions
+    end
+end)

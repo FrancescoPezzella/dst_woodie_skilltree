@@ -25,7 +25,7 @@ These three skills unlock from top to bottom.
 
 | Skill | Base game | This mod |
 |---|---|---|
-| **Safe-r Transformation** | - | **New.** When you turn back into a human, nearby mobs stop targeting you for 3 seconds. |
+| **Safe-r Transformation** | - | **New.** When you start turning back into a human, nearby mobs stop targeting you for 3 seconds. |
 | **Water-Repellent Transformations** | The Weregoose II, only for the Weregoose | Completely waterproof in every were-form. |
 | **Transformation Timer** | Three skills (I, II and III) | One skill with the effect of the old III. |
 
@@ -36,7 +36,7 @@ These three skills unlock from top to bottom.
 | **The Werebeaver I** | Mine faster | Mine **and** chop faster (the old I and II combined). |
 | **The Werebeaver II** | Chop faster | **New effect.** Move about 14% faster and automatically pick up items on the ground around you. |
 | **The Werebeaver III** | Chop, mine and break hard materials | Same, and your bite deals double damage. |
-| **Werebeaver Mastery** | Shockwave with a radius of 8, only deals damage up close | Shockwave with a radius of 16, deals damage across the full radius. |
+| **Werebeaver Mastery** | Shockwave with a radius of 8, only deals damage up close | Shockwave with a radius of 16, deals double damage across the full radius. |
 
 ### Weremoose
 
@@ -60,9 +60,9 @@ About flying with Weregoose Mastery:
 
 | Skill | Base game | This mod |
 |---|---|---|
-| **Improved Shovel** | - | **New.** Lucy can dig. Chopping down a tree with her also digs up the stump. |
-| **Improved Pickaxe** | - | **New.** Lucy can mine, at 150% effectiveness. |
-| **Improved Spear** | - | **New.** Lucy deals triple damage: 40.8 instead of 13.6. A Spear deals 34. |
+| **Lucy the Shovel** | - | **New.** Lucy can dig. Chopping down a tree with her also digs up the stump. |
+| **Lucy the Pickaxe** | - | **New.** Lucy can mine, at 150% effectiveness. |
+| **Lucy the Spear** | - | **New.** Lucy deals triple damage: 40.8 instead of 13.6. A Spear deals 34. |
 | **Quick Picker** | Three skills (I, II and III) | One skill with the effect of the old III. |
 | **Treeguard Feller** | Two skills (I and II) | One skill with the effect of both: double damage to Treeguards. Requires Quick Picker. |
 | **Treeguard Feller II** | Called Treeguard Feller III | Only the name changed. Still unlocks the Treeguard Idol. |

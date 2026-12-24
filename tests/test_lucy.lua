@@ -173,4 +173,47 @@ T["other items keep their icon"] = function()
     assert_equal(new_tile(new_entity("axe")).image.tint, nil)
 end
 
+local function new_stump(prefab)
+    local stump = new_entity(prefab)
+    stump:AddTag("stump")
+    stump.components.workable = {
+        GetWorkAction = function() return ACTIONS.DIG end,
+        GetWorkLeft = function() return 1 end,
+        WorkedBy = function() stump.dug = true end,
+    }
+    return stump
+end
+
+T["Lucy the Shovel digs up the stump, but only with Lucy and the skill"] = function()
+    for _, case in ipairs({
+        { true, true, "woodie_human_lucy_revenge", "CHOP" },
+        { nil, true, "none", "CHOP" },
+        { nil, false, "woodie_human_lucy_revenge", "CHOP" },
+        { nil, true, "woodie_human_lucy_revenge", "MINE" },
+    }) do
+        local dug, equipped, skill, action = unpack(case, 1, 4)
+        local w = new_woodie(skill)
+        local lucy = new_lucy(w)
+        if equipped then lucy:Equip() end
+        local stump = new_stump("evergreen")
+        w:PushEvent("finishedwork", { target = stump, action = ACTIONS[action] })
+        assert_equal(stump.dug, dug, skill .. ", " .. action .. ", equipped " .. tostring(equipped))
+    end
+end
+
+T["Lucy the Shovel digs up the stump of a cave banana tree after it falls"] = function()
+    local w = new_woodie("woodie_human_lucy_revenge")
+    new_lucy(w):Equip()
+    local tree, stump, other = new_entity("cave_banana_tree"), new_stump("cave_banana_stump"), new_stump("evergreen")
+    tree.x = 40
+    TheSim = { FindEntities = function(_, x) return x == 40 and { other, stump } or {} end }
+    w:PushEvent("finishedwork", { target = tree, action = ACTIONS.CHOP })
+    w:RunTasks()
+    assert_equal(stump.dug, nil, "while falling")
+    tree:PushEvent("onremove")
+    w:RunTasks()
+    assert_equal(stump.dug, true, "after falling")
+    assert_equal(other.dug, nil, "another stump")
+end
+
 return T

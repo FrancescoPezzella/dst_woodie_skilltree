@@ -18,13 +18,17 @@ prefab log
 prefab lucy
 prefab woodcarvedhat
 prefab woodie
+component playeractionpicker
 component repairable
 class widgets/itemtile
 # Events
+woodie death 3x
 woodie finishedwork 1x
+woodie ms_becameghost 3x
+woodie ms_respawnedfromghost 4x
 woodie ms_skilltreeinitialized 1x
 woodie transform_person 1x
-woodie weremodedirty 5x
+woodie weremodedirty 4x
 woodie woodie_beaver_bite_damage_changed 1x
 woodie woodie_beaver_lazy_forage_changed 1x
 woodie woodie_beaver_work_speed_changed 1x
@@ -46,6 +50,8 @@ MINE.code = MINE
 MINE.id = MINE
 NET.code = NET
 NET.id = NET
+REPAIR.code = REPAIR
+REPAIR.id = REPAIR
 USE_WEREFORM_SKILL.code = USE_WEREFORM_SKILL
 USE_WEREFORM_SKILL.id = USE_WEREFORM_SKILL
 USE_WEREFORM_SKILL_MAP.closes_map = true
@@ -81,7 +87,7 @@ STRINGS.SKILLTREE.WOODIE.WOODIE_ALLEGIANCE_LUNAR_DESC = The Cryptic Founder will
 STRINGS.SKILLTREE.WOODIE.WOODIE_ALLEGIANCE_SHADOW_DESC = The Queen will reward your loyalty by calling off her shadow creatures.\n(But only when you're in a were-form.)\nFeed Lucy a Pure Horror to transform her into Nightmare Lucy.
 STRINGS.SKILLTREE.WOODIE.WOODIE_CURSE_BEAVER_1_DESC = Mine and chop faster in your Werebeaver form.
 STRINGS.SKILLTREE.WOODIE.WOODIE_CURSE_BEAVER_2_DESC = Move faster while passively collecting resources on the ground.
-STRINGS.SKILLTREE.WOODIE.WOODIE_CURSE_BEAVER_3_DESC = Chop mine and break hard materials in your Werebeaver form, and deal double the damage with each bite. Nasty!
+STRINGS.SKILLTREE.WOODIE.WOODIE_CURSE_BEAVER_3_DESC = Chop, mine and break hard materials in your Werebeaver form, and deal double the damage with each bite. Nasty!
 STRINGS.SKILLTREE.WOODIE.WOODIE_CURSE_EPIC_GOOSE_TITLE = The Weregoose III
 STRINGS.SKILLTREE.WOODIE.WOODIE_CURSE_GOOSE_2_DESC = Become completely waterproof while transformed.
 STRINGS.SKILLTREE.WOODIE.WOODIE_CURSE_GOOSE_2_TITLE = Water-Repellent Transformations
@@ -93,11 +99,11 @@ STRINGS.SKILLTREE.WOODIE.WOODIE_CURSE_SAFER_TRANSFORM_TITLE = Safe-r Transformat
 STRINGS.SKILLTREE.WOODIE.WOODIE_CURSE_WEREMETER_1_DESC = Were-forms last much longer.
 STRINGS.SKILLTREE.WOODIE.WOODIE_CURSE_WEREMETER_1_TITLE = Transformation Timer
 STRINGS.SKILLTREE.WOODIE.WOODIE_HUMAN_LUCY_EFFECTIVENESS_DESC = Lucy gains the ability to mine. She does so at 150% effectiveness.
-STRINGS.SKILLTREE.WOODIE.WOODIE_HUMAN_LUCY_EFFECTIVENESS_TITLE = Improved Pickaxe
+STRINGS.SKILLTREE.WOODIE.WOODIE_HUMAN_LUCY_EFFECTIVENESS_TITLE = Lucy the Pickaxe
 STRINGS.SKILLTREE.WOODIE.WOODIE_HUMAN_LUCY_REVENGE_DESC = Lucy gains the ability to dig. Chopping down a tree with Lucy instantly digs up the stump as well.
-STRINGS.SKILLTREE.WOODIE.WOODIE_HUMAN_LUCY_REVENGE_TITLE = Improved Shovel
+STRINGS.SKILLTREE.WOODIE.WOODIE_HUMAN_LUCY_REVENGE_TITLE = Lucy the Shovel
 STRINGS.SKILLTREE.WOODIE.WOODIE_HUMAN_LUCY_UTILITY_DESC = Lucy deals triple the damage, making it slightly more effective than a Spear.
-STRINGS.SKILLTREE.WOODIE.WOODIE_HUMAN_LUCY_UTILITY_TITLE = Improved Spear
+STRINGS.SKILLTREE.WOODIE.WOODIE_HUMAN_LUCY_UTILITY_TITLE = Lucy the Spear
 STRINGS.SKILLTREE.WOODIE.WOODIE_HUMAN_QUICKPICKER_DESC = Collect stuff much faster.
 STRINGS.SKILLTREE.WOODIE.WOODIE_HUMAN_QUICKPICKER_TITLE = Quick Picker
 STRINGS.SKILLTREE.WOODIE.WOODIE_HUMAN_TREEGUARD_DESC = Deal twice as much damage to Treeguards.
