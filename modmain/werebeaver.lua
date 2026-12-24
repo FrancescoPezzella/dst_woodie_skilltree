@@ -1,7 +1,7 @@
-local STRINGS = GLOBAL.STRINGS
-local ACTIONS = GLOBAL.ACTIONS
+local STRINGS            = GLOBAL.STRINGS
+local ACTIONS            = GLOBAL.ACTIONS
 local FindPickupableItem = GLOBAL.FindPickupableItem
-local SpawnPrefab = GLOBAL.SpawnPrefab
+local SpawnPrefab        = GLOBAL.SpawnPrefab
 
 -- The Werebeaver.
 TUNING.BEAVER_LEIF_CHANCE_MOD          = 1

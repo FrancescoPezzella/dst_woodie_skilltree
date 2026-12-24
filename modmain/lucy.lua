@@ -1,6 +1,6 @@
-local STRINGS = GLOBAL.STRINGS
+local STRINGS    = GLOBAL.STRINGS
 local EQUIPSLOTS = GLOBAL.EQUIPSLOTS
-local ACTIONS = GLOBAL.ACTIONS
+local ACTIONS    = GLOBAL.ACTIONS
 
 -- Lucy's tool skills: Improved Shovel, Improved Pickaxe and Improved Spear.
 STRINGS.SKILLTREE.WOODIE.WOODIE_HUMAN_LUCY_REVENGE_TITLE = "Improved Shovel"

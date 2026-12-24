@@ -15,6 +15,7 @@ Assets = {
     Asset("ATLAS", "images/werebeaver_run.xml"),
 }
 
+-- Each feature has its own file with its strings, tuning and hooks.
 modimport("modmain/lumberjack")
 modimport("modmain/lucy")
 modimport("modmain/allegiance")
@@ -23,16 +24,7 @@ modimport("modmain/wereforms")
 modimport("modmain/werebeaver")
 modimport("modmain/weregoose")
 
-local STRINGS             = GLOBAL.STRINGS
-local EQUIPSLOTS          = GLOBAL.EQUIPSLOTS
-local ACTIONS             = GLOBAL.ACTIONS
-local TUNING              = GLOBAL.TUNING
-local FindPickupableItem  = GLOBAL.FindPickupableItem
-local SpawnPrefab         = GLOBAL.SpawnPrefab
-
-----------------------------------------------------------------------------------
--- Skill tree registration
-----------------------------------------------------------------------------------
+-- Register the tree last: BuildSkillsData reads the STRINGS set above.
 local SkillTreeDefs   = require("prefabs/skilltree_defs")
 local BuildSkillsData = require("prefabs/skilltree_woodie_rework")
 local data            = BuildSkillsData(SkillTreeDefs.FN)

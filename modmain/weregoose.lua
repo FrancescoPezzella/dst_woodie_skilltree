@@ -1,5 +1,9 @@
-local STRINGS = GLOBAL.STRINGS
-local ACTIONS = GLOBAL.ACTIONS
+local STRINGS           = GLOBAL.STRINGS
+local ACTIONS           = GLOBAL.ACTIONS
+local Action            = GLOBAL.Action
+local ActionHandler     = GLOBAL.ActionHandler
+local BufferedAction    = GLOBAL.BufferedAction
+local ACTIONS_MAP_REMAP = GLOBAL.ACTIONS_MAP_REMAP
 
 -- The Weregoose, including the map flight of Weregoose Mastery.
 STRINGS.SKILLTREE.WOODIE.WOODIE_CURSE_GOOSE_3_TITLE      = "The Weregoose II"
@@ -12,10 +16,7 @@ TUNING.SKILLS.WOODIE.WEREGOOSE_MASTERY_WERENESS_COST = 50
 
 STRINGS.ACTIONS.USE_WEREFORM_SKILL.GOOSE = "Takeoff (Random)"
 
-local Action            = GLOBAL.Action
-local ActionHandler      = GLOBAL.ActionHandler
-local BufferedAction     = GLOBAL.BufferedAction
-local ACTIONS_MAP_REMAP  = GLOBAL.ACTIONS_MAP_REMAP
+----------------------------------------------------------------------------------
 
 local function ArriveAnywhere() return true end
 

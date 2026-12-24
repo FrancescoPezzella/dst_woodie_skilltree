@@ -1,4 +1,3 @@
-
 -- Items carved by Lucy: Hardwood Hat and Wooden Walking Stick.
 TUNING.ARMOR_WOODCARVED_HAT            = 300
 TUNING.ARMOR_WOODCARVED_HAT_ABSORPTION = .75
