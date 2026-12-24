@@ -9,7 +9,7 @@ TUNING.BEAVER_DECID_MONSTER_CHANCE_MOD = 1
 
 STRINGS.SKILLTREE.WOODIE.WOODIE_CURSE_BEAVER_1_DESC = "Mine and chop faster in your Werebeaver form."
 STRINGS.SKILLTREE.WOODIE.WOODIE_CURSE_BEAVER_2_DESC = "Move faster while passively collecting resources on the ground."
-STRINGS.SKILLTREE.WOODIE.WOODIE_CURSE_BEAVER_3_DESC = "Chop mine and break hard materials in your Werebeaver form, and deal double the damage with each bite. Nasty!"
+STRINGS.SKILLTREE.WOODIE.WOODIE_CURSE_BEAVER_3_DESC = "Chop, mine and break hard materials in your Werebeaver form, and deal double the damage with each bite. Nasty!"
 
 TUNING.SKILLS.WOODIE.BEAVER_LAZY_FORAGE_RANGE      = 4
 TUNING.SKILLS.WOODIE.BEAVER_LAZY_FORAGE_PERIOD     = 0.33
