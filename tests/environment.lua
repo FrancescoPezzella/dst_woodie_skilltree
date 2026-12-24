@@ -44,10 +44,14 @@ function GetTableSize(t)
     for _ in pairs(t) do n = n + 1 end
     return n
 end
-function orderedPairs(t)
-    local s, i = {}, 0
+function sorted_keys(t)
+    local s = {}
     for k in pairs(t) do s[#s + 1] = k end
     table.sort(s, function(a, b) return tostring(a) < tostring(b) end)
+    return s
+end
+function orderedPairs(t)
+    local s, i = sorted_keys(t), 0
     return function()
         i = i + 1
         if s[i] ~= nil then return s[i], t[s[i]] end
@@ -132,7 +136,7 @@ for name in read_vanilla("scripts/prefabs/skilltree_defs.lua"):gmatch('\n    "([
 end
 
 -- Mod environment -------------------------------------------------------------------
-hooks, class_hooks, component_actions, action_handlers = {}, {}, {}, {}
+hooks, component_hooks, class_hooks, component_actions, action_handlers = {}, {}, {}, {}, {}
 modenv = {
     GLOBAL = _G, TUNING = TUNING, pairs = pairs, ipairs = ipairs, print = print, math = math, table = table,
     type = type, string = string, tostring = tostring, require = require,
@@ -141,7 +145,7 @@ modenv = {
         hooks[prefab] = hooks[prefab] or {}
         table.insert(hooks[prefab], fn)
     end,
-    AddComponentPostInit = function() end,
+    AddComponentPostInit = function(component, fn) component_hooks[component] = fn end,
     AddClassPostConstruct = function(class, fn) class_hooks[class] = fn end,
     AddAction = function(id, str, fn)
         local action = type(id) == "table" and id or { id = id, str = str, fn = fn }
@@ -154,11 +158,71 @@ modenv = {
         action_handlers[stategraph][handler.action] = handler
     end,
 }
-local modmain = Load(read_mod("modmain.lua"), "modmain.lua")
-setfenv(modmain, modenv)()
+modenv.modimport = function(name)
+    local path = name:find("%.lua$") and name or (name .. ".lua")
+    local source = assert(read_mod(path), "modimport not found: " .. path)
+    setfenv(Load(source, path), modenv)()
+end
+
+-- Flat copy of a table holding only plain values, used to find differences.
+local function Flatten(t, path, out)
+    for k, v in pairs(t) do
+        local p = path .. "." .. tostring(k)
+        if type(v) == "table" then Flatten(v, p, out) else out[p] = tostring(v) end
+    end
+    return out
+end
+local strings_before, tuning_before = Flatten(STRINGS, "STRINGS", {}), Flatten(TUNING, "TUNING", {})
+
+modenv.modimport("modmain.lua")
 
 defs = require("prefabs/skilltree_defs")
 tree = defs.SKILLTREE_DEFS.woodie
+
+function snapshot()
+    local r = {}
+    local function Add(...) r[#r + 1] = table.concat({ ... }, " ") end
+    local function AddFlat(t, path)
+        local flat = Flatten(t, path, {})
+        for _, k in ipairs(sorted_keys(flat)) do
+            if not flat[k]:find("^function") and not k:find("%.title$") and not k:find("%.desc$") then
+                Add(k, "=", flat[k])
+            end
+        end
+    end
+    local function AddChanges(before, after)
+        for _, k in ipairs(sorted_keys(after)) do
+            if before[k] ~= after[k] then Add(k, "=", (after[k]:gsub("\n", "\\n"))) end
+        end
+    end
+    Add("# Assets")
+    for _, a in ipairs(modenv.Assets) do Add(a.type, a.file) end
+    Add("# Hooks")
+    for _, prefab in ipairs(sorted_keys(hooks)) do Add("prefab", prefab) end
+    for _, component in ipairs(sorted_keys(component_hooks)) do Add("component", component) end
+    for _, class in ipairs(sorted_keys(class_hooks)) do Add("class", class) end
+    Add("# Events")
+    for _, inst in ipairs({ new_woodie(), new_lucy() }) do
+        for _, event in ipairs(sorted_keys(inst.listeners)) do
+            Add(inst.prefab, event, #inst.listeners[event] .. "x")
+        end
+    end
+    Add("# Actions")
+    for _, id in ipairs(sorted_keys(ACTIONS)) do AddFlat(ACTIONS[id], id) end
+    for _, k in ipairs(sorted_keys(component_actions)) do Add("component action", k) end
+    for _, stategraph in ipairs(sorted_keys(action_handlers)) do
+        local ids = {}
+        for action in pairs(action_handlers[stategraph]) do ids[action.id] = true end
+        Add("handlers", stategraph, table.concat(sorted_keys(ids), " "))
+    end
+    Add("# Tuning")
+    AddChanges(tuning_before, Flatten(TUNING, "TUNING", {}))
+    Add("# Strings")
+    AddChanges(strings_before, Flatten(STRINGS, "STRINGS", {}))
+    Add("# Tree")
+    for _, id in ipairs(sorted_keys(tree)) do AddFlat(tree[id], id) end
+    return table.concat(r, "\n") .. "\n"
+end
 
 -- Fake entities ---------------------------------------------------------------------
 local function new_animstate()

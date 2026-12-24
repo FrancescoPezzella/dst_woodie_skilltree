@@ -1,0 +1,403 @@
+# Assets
+IMAGE images/lucy_icon_one.tex
+ATLAS images/lucy_icon_one.xml
+IMAGE images/lucy_icon_two.tex
+ATLAS images/lucy_icon_two.xml
+IMAGE images/lucy_icon_three.tex
+ATLAS images/lucy_icon_three.xml
+IMAGE images/scared_mob.tex
+ATLAS images/scared_mob.xml
+IMAGE images/no_wetness.tex
+ATLAS images/no_wetness.xml
+IMAGE images/weregoose_mastery.tex
+ATLAS images/weregoose_mastery.xml
+IMAGE images/werebeaver_run.tex
+ATLAS images/werebeaver_run.xml
+# Hooks
+prefab log
+prefab lucy
+prefab woodcarvedhat
+prefab woodie
+component repairable
+class widgets/itemtile
+# Events
+woodie finishedwork 1x
+woodie ms_skilltreeinitialized 1x
+woodie transform_person 1x
+woodie weremodedirty 5x
+woodie woodie_beaver_bite_damage_changed 1x
+woodie woodie_beaver_lazy_forage_changed 1x
+woodie woodie_beaver_work_speed_changed 1x
+woodie woodie_lucy_skill_changed 1x
+woodie woodie_water_repellent_changed 1x
+lucy onputininventory 1x
+# Actions
+CHOP.code = CHOP
+CHOP.id = CHOP
+DIG.code = DIG
+DIG.id = DIG
+FEED_LUCY.id = FEED_LUCY
+FEED_LUCY.mount_valid = true
+FEED_LUCY.priority = 1
+FEED_LUCY.str = Feed
+HAMMER.code = HAMMER
+HAMMER.id = HAMMER
+MINE.code = MINE
+MINE.id = MINE
+NET.code = NET
+NET.id = NET
+USE_WEREFORM_SKILL.code = USE_WEREFORM_SKILL
+USE_WEREFORM_SKILL.id = USE_WEREFORM_SKILL
+USE_WEREFORM_SKILL_MAP.closes_map = true
+USE_WEREFORM_SKILL_MAP.distance = inf
+USE_WEREFORM_SKILL_MAP.id = USE_WEREFORM_SKILL_MAP
+USE_WEREFORM_SKILL_MAP.map_action = true
+USE_WEREFORM_SKILL_MAP.priority = 10
+USE_WEREFORM_SKILL_MAP.rmb = true
+USE_WEREFORM_SKILL_MAP.str = Takeoff (Fixed)
+component action USEITEM/spellcaster
+handlers wilson FEED_LUCY USE_WEREFORM_SKILL_MAP
+handlers wilson_client FEED_LUCY USE_WEREFORM_SKILL_MAP
+# Tuning
+TUNING.ARMOR_WOODCARVED_HAT = 300
+TUNING.ARMOR_WOODCARVED_HAT_ABSORPTION = 0.75
+TUNING.BEAVER_DECID_MONSTER_CHANCE_MOD = 1
+TUNING.BEAVER_LEIF_CHANCE_MOD = 1
+TUNING.SKILLS.WOODIE.BEAVER_BITE_DAMAGE_MULT = 2
+TUNING.SKILLS.WOODIE.BEAVER_LAZY_FORAGE_PERIOD = 0.33
+TUNING.SKILLS.WOODIE.BEAVER_LAZY_FORAGE_RANGE = 4
+TUNING.SKILLS.WOODIE.BEAVER_LAZY_FORAGE_SPEED_MULT = 1.1363636363636
+TUNING.SKILLS.WOODIE.BEAVER_SHOCKWAVE_RADIUS_MULT = 2
+TUNING.SKILLS.WOODIE.LUCY_FORM_PLANAR_DAMAGE = 15
+TUNING.SKILLS.WOODIE.QUICKPICK_TIMEOUT.1 = 0.55
+TUNING.SKILLS.WOODIE.WEREGOOSE_MASTERY_WERENESS_COST = 50
+TUNING.SKILLS.WOODIE.WEREMETER.1 = 1.8
+TUNING.WALKING_STICK_SPEED_MULT = 1.2
+# Strings
+STRINGS.ACTIONS.USE_WEREFORM_SKILL.GOOSE = Takeoff (Random)
+STRINGS.NAMES.ENLIGHTENED_LUCY = Enlightened Lucy
+STRINGS.NAMES.NIGHTMARE_LUCY = Nightmare Lucy
+STRINGS.SKILLTREE.WOODIE.WOODIE_ALLEGIANCE_LUNAR_DESC = The Cryptic Founder will reward your curiosity by blocking the moon's ability to trigger your curse.\nFeed Lucy a Pure Brilliance to transform her into Enlightened Lucy.
+STRINGS.SKILLTREE.WOODIE.WOODIE_ALLEGIANCE_SHADOW_DESC = The Queen will reward your loyalty by calling off her shadow creatures.\n(But only when you're in a were-form.)\nFeed Lucy a Pure Horror to transform her into Nightmare Lucy.
+STRINGS.SKILLTREE.WOODIE.WOODIE_CURSE_BEAVER_1_DESC = Mine and chop faster in your Werebeaver form.
+STRINGS.SKILLTREE.WOODIE.WOODIE_CURSE_BEAVER_2_DESC = Move faster while passively collecting resources on the ground.
+STRINGS.SKILLTREE.WOODIE.WOODIE_CURSE_BEAVER_3_DESC = Chop mine and break hard materials in your Werebeaver form, and deal double the damage with each bite. Nasty!
+STRINGS.SKILLTREE.WOODIE.WOODIE_CURSE_EPIC_GOOSE_TITLE = The Weregoose III
+STRINGS.SKILLTREE.WOODIE.WOODIE_CURSE_GOOSE_2_DESC = Become completely waterproof while transformed.
+STRINGS.SKILLTREE.WOODIE.WOODIE_CURSE_GOOSE_2_TITLE = Water-Repellent Transformations
+STRINGS.SKILLTREE.WOODIE.WOODIE_CURSE_GOOSE_3_TITLE = The Weregoose II
+STRINGS.SKILLTREE.WOODIE.WOODIE_CURSE_GOOSE_MASTERY_DESC = The Weregoose can now choose to fly to an explored part of the map. This costs 50 Wereness.
+STRINGS.SKILLTREE.WOODIE.WOODIE_CURSE_GOOSE_MASTERY_TITLE = Weregoose Mastery
+STRINGS.SKILLTREE.WOODIE.WOODIE_CURSE_SAFER_TRANSFORM_DESC = When transforming back to human, all mobs will momentarily stop targeting Woodie.
+STRINGS.SKILLTREE.WOODIE.WOODIE_CURSE_SAFER_TRANSFORM_TITLE = Safe-r Transformation
+STRINGS.SKILLTREE.WOODIE.WOODIE_CURSE_WEREMETER_1_DESC = Were-forms last much longer.
+STRINGS.SKILLTREE.WOODIE.WOODIE_CURSE_WEREMETER_1_TITLE = Transformation Timer
+STRINGS.SKILLTREE.WOODIE.WOODIE_HUMAN_LUCY_EFFECTIVENESS_DESC = Lucy gains the ability to mine. She does so at 150% effectiveness.
+STRINGS.SKILLTREE.WOODIE.WOODIE_HUMAN_LUCY_EFFECTIVENESS_TITLE = Improved Pickaxe
+STRINGS.SKILLTREE.WOODIE.WOODIE_HUMAN_LUCY_REVENGE_DESC = Lucy gains the ability to dig. Chopping down a tree with Lucy instantly digs up the stump as well.
+STRINGS.SKILLTREE.WOODIE.WOODIE_HUMAN_LUCY_REVENGE_TITLE = Improved Shovel
+STRINGS.SKILLTREE.WOODIE.WOODIE_HUMAN_LUCY_UTILITY_DESC = Lucy deals triple the damage, making it slightly more effective than a Spear.
+STRINGS.SKILLTREE.WOODIE.WOODIE_HUMAN_LUCY_UTILITY_TITLE = Improved Spear
+STRINGS.SKILLTREE.WOODIE.WOODIE_HUMAN_QUICKPICKER_DESC = Collect stuff much faster.
+STRINGS.SKILLTREE.WOODIE.WOODIE_HUMAN_QUICKPICKER_TITLE = Quick Picker
+STRINGS.SKILLTREE.WOODIE.WOODIE_HUMAN_TREEGUARD_DESC = Deal twice as much damage to Treeguards.
+STRINGS.SKILLTREE.WOODIE.WOODIE_HUMAN_TREEGUARD_MAX_TITLE = Treeguard Feller II
+STRINGS.SKILLTREE.WOODIE.WOODIE_HUMAN_TREEGUARD_TITLE = Treeguard Feller
+# Tree
+woodie_allegiance_lock_1.group = allegiance
+woodie_allegiance_lock_1.pos.1 = 199
+woodie_allegiance_lock_1.pos.2 = 171
+woodie_allegiance_lock_1.root = true
+woodie_allegiance_lock_1.tags.1 = allegiance
+woodie_allegiance_lock_1.tags.2 = lock
+woodie_allegiance_lock_2.group = allegiance
+woodie_allegiance_lock_2.pos.1 = 176
+woodie_allegiance_lock_2.pos.2 = 128
+woodie_allegiance_lock_2.root = true
+woodie_allegiance_lock_2.tags.1 = allegiance
+woodie_allegiance_lock_2.tags.2 = lock
+woodie_allegiance_lock_3.group = allegiance
+woodie_allegiance_lock_3.pos.1 = 223
+woodie_allegiance_lock_3.pos.2 = 128
+woodie_allegiance_lock_3.root = true
+woodie_allegiance_lock_3.tags.1 = allegiance
+woodie_allegiance_lock_3.tags.2 = lock
+woodie_allegiance_lock_4.group = allegiance
+woodie_allegiance_lock_4.pos.1 = 176
+woodie_allegiance_lock_4.pos.2 = 84
+woodie_allegiance_lock_4.root = true
+woodie_allegiance_lock_4.tags.1 = allegiance
+woodie_allegiance_lock_4.tags.2 = lock
+woodie_allegiance_lock_5.group = allegiance
+woodie_allegiance_lock_5.pos.1 = 223
+woodie_allegiance_lock_5.pos.2 = 84
+woodie_allegiance_lock_5.root = true
+woodie_allegiance_lock_5.tags.1 = allegiance
+woodie_allegiance_lock_5.tags.2 = lock
+woodie_allegiance_lunar.group = allegiance
+woodie_allegiance_lunar.icon = wilson_favor_lunar
+woodie_allegiance_lunar.locks.1 = woodie_allegiance_lock_1
+woodie_allegiance_lunar.locks.2 = woodie_allegiance_lock_3
+woodie_allegiance_lunar.locks.3 = woodie_allegiance_lock_5
+woodie_allegiance_lunar.must_have_all_of.woodie_allegiance_lock_1 = true
+woodie_allegiance_lunar.must_have_all_of.woodie_allegiance_lock_3 = true
+woodie_allegiance_lunar.must_have_all_of.woodie_allegiance_lock_5 = true
+woodie_allegiance_lunar.pos.1 = 223
+woodie_allegiance_lunar.pos.2 = 38
+woodie_allegiance_lunar.rpc_id = 0
+woodie_allegiance_lunar.tags.1 = allegiance
+woodie_allegiance_lunar.tags.2 = lunar
+woodie_allegiance_lunar.tags.3 = lunar_favor
+woodie_allegiance_shadow.group = allegiance
+woodie_allegiance_shadow.icon = wilson_favor_shadow
+woodie_allegiance_shadow.locks.1 = woodie_allegiance_lock_1
+woodie_allegiance_shadow.locks.2 = woodie_allegiance_lock_2
+woodie_allegiance_shadow.locks.3 = woodie_allegiance_lock_4
+woodie_allegiance_shadow.must_have_all_of.woodie_allegiance_lock_1 = true
+woodie_allegiance_shadow.must_have_all_of.woodie_allegiance_lock_2 = true
+woodie_allegiance_shadow.must_have_all_of.woodie_allegiance_lock_4 = true
+woodie_allegiance_shadow.pos.1 = 176
+woodie_allegiance_shadow.pos.2 = 38
+woodie_allegiance_shadow.rpc_id = 1
+woodie_allegiance_shadow.tags.1 = allegiance
+woodie_allegiance_shadow.tags.2 = shadow
+woodie_allegiance_shadow.tags.3 = shadow_favor
+woodie_curse_beaver_1.connects.1 = woodie_curse_beaver_2
+woodie_curse_beaver_1.group = curse
+woodie_curse_beaver_1.icon = woodie_curse_beaver_2
+woodie_curse_beaver_1.pos.1 = -142
+woodie_curse_beaver_1.pos.2 = 171
+woodie_curse_beaver_1.root = true
+woodie_curse_beaver_1.rpc_id = 2
+woodie_curse_beaver_1.tags.1 = curse
+woodie_curse_beaver_1.tags.2 = beaver
+woodie_curse_beaver_2.connects.1 = woodie_curse_beaver_3
+woodie_curse_beaver_2.group = curse
+woodie_curse_beaver_2.must_have_one_of.woodie_curse_beaver_1 = true
+woodie_curse_beaver_2.pos.1 = -142
+woodie_curse_beaver_2.pos.2 = 132
+woodie_curse_beaver_2.rpc_id = 3
+woodie_curse_beaver_2.tags.1 = curse
+woodie_curse_beaver_2.tags.2 = beaver
+woodie_curse_beaver_3.connects.1 = woodie_curse_beaver_lock
+woodie_curse_beaver_3.group = curse
+woodie_curse_beaver_3.icon = woodie_curse_beaver_3
+woodie_curse_beaver_3.must_have_one_of.woodie_curse_beaver_2 = true
+woodie_curse_beaver_3.pos.1 = -142
+woodie_curse_beaver_3.pos.2 = 93
+woodie_curse_beaver_3.rpc_id = 4
+woodie_curse_beaver_3.tags.1 = curse
+woodie_curse_beaver_3.tags.2 = beaver
+woodie_curse_beaver_3.tags.3 = recoilimmune
+woodie_curse_beaver_lock.connects.1 = woodie_curse_epic_beaver
+woodie_curse_beaver_lock.group = curse
+woodie_curse_beaver_lock.must_have_one_of.woodie_curse_beaver_3 = true
+woodie_curse_beaver_lock.pos.1 = -142
+woodie_curse_beaver_lock.pos.2 = 54
+woodie_curse_beaver_lock.tags.1 = curse
+woodie_curse_beaver_lock.tags.2 = lock
+woodie_curse_epic_beaver.group = curse
+woodie_curse_epic_beaver.icon = woodie_curse_epic_beaver
+woodie_curse_epic_beaver.must_have_one_of.woodie_curse_beaver_lock = true
+woodie_curse_epic_beaver.pos.1 = -142
+woodie_curse_epic_beaver.pos.2 = 15
+woodie_curse_epic_beaver.rpc_id = 5
+woodie_curse_epic_beaver.tags.1 = curse
+woodie_curse_epic_beaver.tags.2 = beaver_epic
+woodie_curse_epic_goose.connects.1 = woodie_curse_goose_lock
+woodie_curse_epic_goose.group = curse
+woodie_curse_epic_goose.icon = woodie_curse_epic_goose
+woodie_curse_epic_goose.must_have_one_of.woodie_curse_goose_3 = true
+woodie_curse_epic_goose.pos.1 = -54
+woodie_curse_epic_goose.pos.2 = 93
+woodie_curse_epic_goose.rpc_id = 6
+woodie_curse_epic_goose.tags.1 = curse
+woodie_curse_epic_goose.tags.2 = goose
+woodie_curse_epic_goose.tags.3 = goose_epic
+woodie_curse_epic_moose.group = curse
+woodie_curse_epic_moose.icon = woodie_curse_epic_moose
+woodie_curse_epic_moose.must_have_one_of.woodie_curse_moose_lock = true
+woodie_curse_epic_moose.pos.1 = -97.5
+woodie_curse_epic_moose.pos.2 = 15
+woodie_curse_epic_moose.rpc_id = 7
+woodie_curse_epic_moose.tags.1 = curse
+woodie_curse_epic_moose.tags.2 = moose_epic
+woodie_curse_goose_1.connects.1 = woodie_curse_goose_3
+woodie_curse_goose_1.group = curse
+woodie_curse_goose_1.icon = woodie_curse_goose_1
+woodie_curse_goose_1.pos.1 = -54
+woodie_curse_goose_1.pos.2 = 171
+woodie_curse_goose_1.root = true
+woodie_curse_goose_1.rpc_id = 8
+woodie_curse_goose_1.tags.1 = curse
+woodie_curse_goose_1.tags.2 = goose
+woodie_curse_goose_2.connects.1 = woodie_curse_weremeter_1
+woodie_curse_goose_2.group = curse
+woodie_curse_goose_2.must_have_one_of.woodie_curse_safer_transform = true
+woodie_curse_goose_2.pos.1 = -207
+woodie_curse_goose_2.pos.2 = 132
+woodie_curse_goose_2.rpc_id = 9
+woodie_curse_goose_2.tags.1 = curse
+woodie_curse_goose_3.connects.1 = woodie_curse_epic_goose
+woodie_curse_goose_3.group = curse
+woodie_curse_goose_3.icon = woodie_curse_goose_3
+woodie_curse_goose_3.must_have_one_of.woodie_curse_goose_1 = true
+woodie_curse_goose_3.pos.1 = -54
+woodie_curse_goose_3.pos.2 = 132
+woodie_curse_goose_3.rpc_id = 10
+woodie_curse_goose_3.tags.1 = curse
+woodie_curse_goose_3.tags.2 = goose
+woodie_curse_goose_lock.connects.1 = woodie_curse_goose_mastery
+woodie_curse_goose_lock.group = curse
+woodie_curse_goose_lock.must_have_one_of.woodie_curse_epic_goose = true
+woodie_curse_goose_lock.pos.1 = -54
+woodie_curse_goose_lock.pos.2 = 54
+woodie_curse_goose_lock.tags.1 = curse
+woodie_curse_goose_lock.tags.2 = lock
+woodie_curse_goose_mastery.group = curse
+woodie_curse_goose_mastery.must_have_one_of.woodie_curse_goose_lock = true
+woodie_curse_goose_mastery.pos.1 = -54
+woodie_curse_goose_mastery.pos.2 = 15
+woodie_curse_goose_mastery.rpc_id = 11
+woodie_curse_goose_mastery.tags.1 = curse
+woodie_curse_goose_mastery.tags.2 = goose_epic
+woodie_curse_goose_mastery.tags.3 = goose_mastery
+woodie_curse_master.group = curse
+woodie_curse_master.icon = woodie_curse_master
+woodie_curse_master.must_have_one_of.woodie_curse_master_lock = true
+woodie_curse_master.pos.1 = -207
+woodie_curse_master.pos.2 = 15
+woodie_curse_master.rpc_id = 12
+woodie_curse_master.tags.1 = cursemaster
+woodie_curse_master_lock.connects.1 = woodie_curse_master
+woodie_curse_master_lock.group = curse
+woodie_curse_master_lock.pos.1 = -207
+woodie_curse_master_lock.pos.2 = 54
+woodie_curse_master_lock.root = true
+woodie_curse_master_lock.tags.1 = curse
+woodie_curse_master_lock.tags.2 = lock
+woodie_curse_moose_1.connects.1 = woodie_curse_moose_2
+woodie_curse_moose_1.group = curse
+woodie_curse_moose_1.icon = woodie_curse_moose_1
+woodie_curse_moose_1.pos.1 = -97.5
+woodie_curse_moose_1.pos.2 = 171
+woodie_curse_moose_1.root = true
+woodie_curse_moose_1.rpc_id = 13
+woodie_curse_moose_1.tags.1 = curse
+woodie_curse_moose_1.tags.2 = moose
+woodie_curse_moose_2.connects.1 = woodie_curse_moose_3
+woodie_curse_moose_2.group = curse
+woodie_curse_moose_2.icon = woodie_curse_moose_2
+woodie_curse_moose_2.must_have_one_of.woodie_curse_moose_1 = true
+woodie_curse_moose_2.pos.1 = -97.5
+woodie_curse_moose_2.pos.2 = 132
+woodie_curse_moose_2.rpc_id = 14
+woodie_curse_moose_2.tags.1 = curse
+woodie_curse_moose_2.tags.2 = moose
+woodie_curse_moose_3.connects.1 = woodie_curse_moose_lock
+woodie_curse_moose_3.group = curse
+woodie_curse_moose_3.icon = woodie_curse_moose_3
+woodie_curse_moose_3.must_have_one_of.woodie_curse_moose_2 = true
+woodie_curse_moose_3.pos.1 = -97.5
+woodie_curse_moose_3.pos.2 = 93
+woodie_curse_moose_3.rpc_id = 15
+woodie_curse_moose_3.tags.1 = curse
+woodie_curse_moose_3.tags.2 = moose
+woodie_curse_moose_lock.connects.1 = woodie_curse_epic_moose
+woodie_curse_moose_lock.group = curse
+woodie_curse_moose_lock.must_have_one_of.woodie_curse_moose_3 = true
+woodie_curse_moose_lock.pos.1 = -97.5
+woodie_curse_moose_lock.pos.2 = 54
+woodie_curse_moose_lock.tags.1 = curse
+woodie_curse_moose_lock.tags.2 = lock
+woodie_curse_safer_transform.connects.1 = woodie_curse_goose_2
+woodie_curse_safer_transform.group = curse
+woodie_curse_safer_transform.pos.1 = -207
+woodie_curse_safer_transform.pos.2 = 171
+woodie_curse_safer_transform.root = true
+woodie_curse_safer_transform.rpc_id = 16
+woodie_curse_safer_transform.tags.1 = curse
+woodie_curse_weremeter_1.group = curse
+woodie_curse_weremeter_1.icon = woodie_curse_weremeter_3
+woodie_curse_weremeter_1.must_have_one_of.woodie_curse_goose_2 = true
+woodie_curse_weremeter_1.pos.1 = -207
+woodie_curse_weremeter_1.pos.2 = 93
+woodie_curse_weremeter_1.rpc_id = 17
+woodie_curse_weremeter_1.tags.1 = curse
+woodie_curse_weremeter_1.tags.2 = weremeter
+woodie_human_lucy_1.connects.1 = woodie_human_lucy_2
+woodie_human_lucy_1.connects.2 = woodie_human_lucy_3
+woodie_human_lucy_1.group = human
+woodie_human_lucy_1.icon = woodie_human_lucy_1
+woodie_human_lucy_1.pos.1 = 71
+woodie_human_lucy_1.pos.2 = 48
+woodie_human_lucy_1.root = true
+woodie_human_lucy_1.rpc_id = 18
+woodie_human_lucy_1.tags.1 = human
+woodie_human_lucy_1.tags.2 = lucy
+woodie_human_lucy_2.group = human
+woodie_human_lucy_2.icon = woodie_human_lucy_2
+woodie_human_lucy_2.must_have_one_of.woodie_human_lucy_1 = true
+woodie_human_lucy_2.pos.1 = 43
+woodie_human_lucy_2.pos.2 = 9
+woodie_human_lucy_2.rpc_id = 19
+woodie_human_lucy_2.tags.1 = human
+woodie_human_lucy_2.tags.2 = lucy
+woodie_human_lucy_3.group = human
+woodie_human_lucy_3.icon = woodie_human_lucy_3
+woodie_human_lucy_3.must_have_one_of.woodie_human_lucy_1 = true
+woodie_human_lucy_3.pos.1 = 102
+woodie_human_lucy_3.pos.2 = 9
+woodie_human_lucy_3.rpc_id = 20
+woodie_human_lucy_3.tags.1 = human
+woodie_human_lucy_3.tags.2 = lucy
+woodie_human_lucy_effectiveness.connects.1 = woodie_human_lucy_utility
+woodie_human_lucy_effectiveness.group = human
+woodie_human_lucy_effectiveness.must_have_one_of.woodie_human_lucy_revenge = true
+woodie_human_lucy_effectiveness.pos.1 = 35
+woodie_human_lucy_effectiveness.pos.2 = 134
+woodie_human_lucy_effectiveness.rpc_id = 21
+woodie_human_lucy_effectiveness.tags.1 = human
+woodie_human_lucy_effectiveness.tags.2 = lucy
+woodie_human_lucy_revenge.connects.1 = woodie_human_lucy_effectiveness
+woodie_human_lucy_revenge.group = human
+woodie_human_lucy_revenge.pos.1 = 35
+woodie_human_lucy_revenge.pos.2 = 171
+woodie_human_lucy_revenge.root = true
+woodie_human_lucy_revenge.rpc_id = 22
+woodie_human_lucy_revenge.tags.1 = human
+woodie_human_lucy_revenge.tags.2 = lucy
+woodie_human_lucy_utility.group = human
+woodie_human_lucy_utility.must_have_one_of.woodie_human_lucy_effectiveness = true
+woodie_human_lucy_utility.pos.1 = 35
+woodie_human_lucy_utility.pos.2 = 97
+woodie_human_lucy_utility.rpc_id = 23
+woodie_human_lucy_utility.tags.1 = human
+woodie_human_lucy_utility.tags.2 = lucy
+woodie_human_quickpicker.connects.1 = woodie_human_treeguard
+woodie_human_quickpicker.defaultfocus = true
+woodie_human_quickpicker.group = human
+woodie_human_quickpicker.icon = woodie_human_quickpicker_3
+woodie_human_quickpicker.pos.1 = 107
+woodie_human_quickpicker.pos.2 = 171
+woodie_human_quickpicker.root = true
+woodie_human_quickpicker.rpc_id = 24
+woodie_human_quickpicker.tags.1 = human
+woodie_human_quickpicker.tags.2 = quickpicker
+woodie_human_treeguard.connects.1 = woodie_human_treeguard_max
+woodie_human_treeguard.group = human
+woodie_human_treeguard.icon = woodie_human_treeguard_2
+woodie_human_treeguard.must_have_one_of.woodie_human_quickpicker = true
+woodie_human_treeguard.pos.1 = 107
+woodie_human_treeguard.pos.2 = 134
+woodie_human_treeguard.rpc_id = 25
+woodie_human_treeguard.tags.1 = human
+woodie_human_treeguard.tags.2 = treeguard
+woodie_human_treeguard_max.group = human
+woodie_human_treeguard_max.icon = woodie_human_treeguard_max
+woodie_human_treeguard_max.must_have_one_of.woodie_human_treeguard = true
+woodie_human_treeguard_max.pos.1 = 107
+woodie_human_treeguard_max.pos.2 = 97
+woodie_human_treeguard_max.rpc_id = 26
+woodie_human_treeguard_max.tags.1 = human
+woodie_human_treeguard_max.tags.2 = treeguard
