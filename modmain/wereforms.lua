@@ -15,6 +15,7 @@ STRINGS.SKILLTREE.WOODIE.WOODIE_CURSE_WEREMETER_1_DESC  = "Were-forms last much 
 ----------------------------------------------------------------------------------
 
 local SAFER_TRANSFORM_RADIUS   = 30
+-- Intended: starts together with the animation, so Woodie is safe while he turns back.
 local SAFER_TRANSFORM_DURATION = 3
 
 local function StopAvoidingWoodie(inst, targeters)
