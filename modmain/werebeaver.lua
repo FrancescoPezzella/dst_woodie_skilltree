@@ -18,6 +18,16 @@ TUNING.SKILLS.WOODIE.BEAVER_BITE_DAMAGE_MULT       = 2
 
 ----------------------------------------------------------------------------------
 
+-- Woodie keeps his were-form when he dies, also as a ghost.
+local function IsBeaverSkillActive(inst, skill)
+    local stu = inst.components.skilltreeupdater
+    return inst:IsWerebeaver() and stu ~= nil and stu:IsActivated(skill)
+        and not inst:HasTag("playerghost")
+        and not inst.components.health:IsDead()
+end
+
+----------------------------------------------------------------------------------
+
 local BEAVER_LAZY_FORAGE_SPEED_KEY = "beaver_lazy_forage_speed"
 
 local function BeaverLazyForagePickup(inst)
@@ -39,10 +49,7 @@ local function BeaverLazyForagePickup(inst)
 end
 
 local function RefreshBeaverLazyForaging(inst)
-    local stu = inst.components.skilltreeupdater
-    local active = inst:IsWerebeaver() and stu and stu:IsActivated("woodie_curse_beaver_2")
-
-    if active then
+    if IsBeaverSkillActive(inst, "woodie_curse_beaver_2") then
         inst.components.locomotor:SetExternalSpeedMultiplier(inst, BEAVER_LAZY_FORAGE_SPEED_KEY, TUNING.SKILLS.WOODIE.BEAVER_LAZY_FORAGE_SPEED_MULT)
         if inst._beaverlazyforagetask == nil then
             inst._beaverlazyforagetask = inst:DoPeriodicTask(TUNING.SKILLS.WOODIE.BEAVER_LAZY_FORAGE_PERIOD, BeaverLazyForagePickup)
@@ -61,10 +68,7 @@ end
 local BEAVER_BITE_DAMAGE_KEY = "beaver_bite_damage"
 
 local function RefreshBeaverBiteDamage(inst)
-    local stu = inst.components.skilltreeupdater
-    local active = inst:IsWerebeaver() and stu and stu:IsActivated("woodie_curse_beaver_3")
-
-    if active then
+    if IsBeaverSkillActive(inst, "woodie_curse_beaver_3") then
         inst.components.combat.externaldamagemultipliers:SetModifier(inst, TUNING.SKILLS.WOODIE.BEAVER_BITE_DAMAGE_MULT, BEAVER_BITE_DAMAGE_KEY)
     else
         inst.components.combat.externaldamagemultipliers:RemoveModifier(inst, BEAVER_BITE_DAMAGE_KEY)
@@ -88,12 +92,7 @@ end
 
 TUNING.SKILLS.WOODIE.BEAVER_SHOCKWAVE_RADIUS_MULT = 2
 
-local function DoubleBeaverShockwaveRadii(inst)
-    if not inst:IsWerebeaver() then return end
-
-    local gp = inst.components.groundpounder
-    if gp == nil then return end
-
+local function DoubleBeaverShockwaveRadii(gp)
     gp.initialRadius = gp.initialRadius * TUNING.SKILLS.WOODIE.BEAVER_SHOCKWAVE_RADIUS_MULT
     gp.radiusStepDistance = gp.radiusStepDistance * TUNING.SKILLS.WOODIE.BEAVER_SHOCKWAVE_RADIUS_MULT
     -- The rings only touch each other if their width scales along with their spacing.
@@ -106,14 +105,23 @@ end
 AddPrefabPostInit("woodie", function(inst)
     if not GLOBAL.TheWorld.ismastersim then return end
 
-    inst:ListenForEvent("weremodedirty", RefreshBeaverLazyForaging)
-    inst:ListenForEvent("woodie_beaver_lazy_forage_changed", RefreshBeaverLazyForaging)
+    local refreshers = {
+        woodie_beaver_lazy_forage_changed = RefreshBeaverLazyForaging,
+        woodie_beaver_bite_damage_changed = RefreshBeaverBiteDamage,
+        woodie_beaver_work_speed_changed  = RefreshBeaverWorkSpeed,
+    }
+    for skill_changed, Refresh in pairs(refreshers) do
+        inst:ListenForEvent(skill_changed, Refresh)
+        -- Vanilla resets the were-form on revival, but the form itself stays the same.
+        for _, event in ipairs({ "weremodedirty", "death", "ms_becameghost", "ms_respawnedfromghost" }) do
+            inst:ListenForEvent(event, Refresh)
+        end
+    end
 
-    inst:ListenForEvent("weremodedirty", RefreshBeaverBiteDamage)
-    inst:ListenForEvent("woodie_beaver_bite_damage_changed", RefreshBeaverBiteDamage)
-
-    inst:ListenForEvent("weremodedirty", RefreshBeaverWorkSpeed)
-    inst:ListenForEvent("woodie_beaver_work_speed_changed", RefreshBeaverWorkSpeed)
-
-    inst:ListenForEvent("weremodedirty", DoubleBeaverShockwaveRadii)
+    -- Vanilla calls this every time Woodie gets a new groundpounder.
+    local orig_SetUpGroundPounder = inst.SetUpGroundPounder
+    inst.SetUpGroundPounder = function(inst, ...)
+        orig_SetUpGroundPounder(inst, ...)
+        DoubleBeaverShockwaveRadii(inst.components.groundpounder)
+    end
 end)

@@ -69,5 +69,7 @@ AddPrefabPostInit("woodie", function(inst)
     end)
 
     inst:ListenForEvent("weremodedirty", RefreshWereformWaterproofness)
+    -- Vanilla resets the were-form on revival, but the form itself stays the same.
+    inst:ListenForEvent("ms_respawnedfromghost", RefreshWereformWaterproofness)
     inst:ListenForEvent("woodie_water_repellent_changed", RefreshWereformWaterproofness)
 end)

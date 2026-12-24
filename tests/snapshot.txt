@@ -21,10 +21,13 @@ prefab woodie
 component repairable
 class widgets/itemtile
 # Events
+woodie death 3x
 woodie finishedwork 1x
+woodie ms_becameghost 3x
+woodie ms_respawnedfromghost 4x
 woodie ms_skilltreeinitialized 1x
 woodie transform_person 1x
-woodie weremodedirty 5x
+woodie weremodedirty 4x
 woodie woodie_beaver_bite_damage_changed 1x
 woodie woodie_beaver_lazy_forage_changed 1x
 woodie woodie_beaver_work_speed_changed 1x
