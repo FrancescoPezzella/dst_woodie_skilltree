@@ -60,7 +60,7 @@ About flying with Weregoose Mastery:
 
 | Skill | Base game | This mod |
 |---|---|---|
-| **Improved Shovel** | - | **New.** Lucy can dig. Chopping down a tree with her also digs up the stump, so most trees disappear at once instead of falling over. |
+| **Improved Shovel** | - | **New.** Lucy can dig. Chopping down a tree with her also digs up the stump. |
 | **Improved Pickaxe** | - | **New.** Lucy can mine, at 150% effectiveness. |
 | **Improved Spear** | - | **New.** Lucy deals triple damage: 40.8 instead of 13.6. A Spear deals 34. |
 | **Quick Picker** | Three skills (I, II and III) | One skill with the effect of the old III. |
