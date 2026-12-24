@@ -86,4 +86,9 @@ Both skills keep their original effect and now also let you transform Lucy.
 | **Lunar Renegade** | 1 Pure Brilliance | **Enlightened Lucy** | +15 Planar Damage |
 
 - The transformation is permanent. You only lose it when Lucy turns back into a regular Axe.
-- Both forms still look like the normal Lucy. New visuals are planned.
+- Nightmare Lucy has a dark purple tint and Enlightened Lucy a pale blue one.
+
+## Planned
+
+- **New visuals** for Nightmare Lucy and Enlightened Lucy, to replace the colour tints.
+- **New abilities** for Shadow Wrangler and Lunar Renegade. What they will do has not been decided yet.
