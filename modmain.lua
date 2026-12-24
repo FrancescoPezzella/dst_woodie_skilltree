@@ -123,6 +123,107 @@ AddPrefabPostInit("woodie", function(inst)
 end)
 
 ----------------------------------------------------------------------------------
+-- Nightmare Lucy / Enlightened Lucy
+----------------------------------------------------------------------------------
+
+TUNING.SKILLS.WOODIE.LUCY_FORM_PLANAR_DAMAGE = 15
+
+STRINGS.NAMES.NIGHTMARE_LUCY   = "Nightmare Lucy"
+STRINGS.NAMES.ENLIGHTENED_LUCY = "Enlightened Lucy"
+
+STRINGS.SKILLTREE.WOODIE.WOODIE_ALLEGIANCE_SHADOW_DESC =
+    "The Queen will reward your loyalty by calling off her shadow creatures.\n(But only when you're in a were-form.)\n" ..
+    "Feed Lucy a Pure Horror to transform her into Nightmare Lucy."
+STRINGS.SKILLTREE.WOODIE.WOODIE_ALLEGIANCE_LUNAR_DESC =
+    "The Cryptic Founder will reward your curiosity by blocking the moon's ability to trigger your curse.\n" ..
+    "Feed Lucy a Pure Brilliance to transform her into Enlightened Lucy."
+
+-- The form is also the tag on Lucy, so that clients know about it.
+local LUCY_FORMS = {
+    nightmare_lucy   = { food = "horrorfuel",     skill = "woodie_allegiance_shadow" },
+    enlightened_lucy = { food = "purebrilliance", skill = "woodie_allegiance_lunar" },
+}
+
+-- Permanent, whatever happens to the skill. Turning into a regular Axe ends it by itself:
+-- vanilla then replaces Lucy with a new item.
+local function SetLucyForm(lucy, form)
+    for other in pairs(LUCY_FORMS) do
+        lucy:RemoveTag(other)
+    end
+    lucy:AddTag(form)
+    lucy._form = form
+
+    if lucy.components.planardamage == nil then
+        lucy:AddComponent("planardamage")
+    end
+    lucy.components.planardamage:SetBaseDamage(TUNING.SKILLS.WOODIE.LUCY_FORM_PLANAR_DAMAGE)
+end
+
+-- Runs on clients too. Returns the form Lucy would get, or nil if she can't be fed this.
+local function GetLucyFormFromFood(food, lucy, doer)
+    if lucy == nil or lucy.prefab ~= "lucy" then return nil end
+
+    local stu = doer.components.skilltreeupdater
+    for form, data in pairs(LUCY_FORMS) do
+        if food.prefab == data.food and not lucy:HasTag(form) and stu and stu:IsActivated(data.skill) then
+            return form
+        end
+    end
+end
+
+AddAction("FEED_LUCY", "Feed", function(act)
+    local inventory = act.doer and act.doer.components.inventory
+    if inventory == nil or act.invobject == nil then return false end
+
+    local form = GetLucyFormFromFood(act.invobject, act.target, act.doer)
+    local food = form and inventory:RemoveItem(act.invobject)
+    if food == nil then return false end
+
+    food:Remove()
+    SetLucyForm(act.target, form)
+    return true
+end)
+ACTIONS.FEED_LUCY.priority    = 1
+ACTIONS.FEED_LUCY.mount_valid = true
+
+-- Both foods happen to have a spellcaster component, which is all this needs.
+AddComponentAction("USEITEM", "spellcaster", function(inst, doer, target, actions)
+    if GetLucyFormFromFood(inst, target, doer) == nil then return end
+
+    -- While riding, only a carried Lucy is within reach.
+    local rider = doer.replica.rider
+    if rider and rider:IsRiding() and not target.replica.inventoryitem:IsGrandOwner(doer) then return end
+
+    table.insert(actions, ACTIONS.FEED_LUCY)
+end)
+
+for _, stategraph in ipairs({ "wilson", "wilson_client" }) do
+    AddStategraphActionHandler(stategraph, GLOBAL.ActionHandler(ACTIONS.FEED_LUCY, "doshortaction"))
+end
+
+AddPrefabPostInit("lucy", function(inst)
+    inst.displaynamefn = function(inst)
+        for form in pairs(LUCY_FORMS) do
+            if inst:HasTag(form) then return STRINGS.NAMES[string.upper(form)] end
+        end
+    end
+
+    if not GLOBAL.TheWorld.ismastersim then return end
+
+    local orig_OnSave, orig_OnLoad = inst.OnSave, inst.OnLoad
+    inst.OnSave = function(inst, data, ...)
+        data.woodie_rework_form = inst._form
+        if orig_OnSave then return orig_OnSave(inst, data, ...) end
+    end
+    inst.OnLoad = function(inst, data, ...)
+        if data and LUCY_FORMS[data.woodie_rework_form] then
+            SetLucyForm(inst, data.woodie_rework_form)
+        end
+        if orig_OnLoad then return orig_OnLoad(inst, data, ...) end
+    end
+end)
+
+----------------------------------------------------------------------------------
 -- Lucy carving items (Hardwood Hat / Wooden Walking Stick)
 ----------------------------------------------------------------------------------
 
