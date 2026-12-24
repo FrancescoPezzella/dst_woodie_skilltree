@@ -50,6 +50,15 @@ T["the map flight costs 50 Wereness, or whatever is left"] = function()
     end
 end
 
+T["the map shows that you choose the destination"] = function()
+    local goose = new_goose("woodie_curse_goose_mastery")
+    -- Vanilla's Weregoose uses one text for all actions.
+    goose.ActionStringOverride = function() return STRINGS.ACTIONS.USE_WEREFORM_SKILL.GOOSE, true end
+    local text, overridden = GetFlight(goose, "LAND"):GetActionString()
+    assert_equal(text, "Takeoff (Fixed)", "text")
+    assert_equal(overridden, true, "without a target name")
+end
+
 T["the map flight has an animation on server and client"] = function()
     for _, stategraph in ipairs({ "wilson", "wilson_client" }) do
         assert(action_handlers[stategraph][ACTIONS.USE_WEREFORM_SKILL_MAP], "no handler in " .. stategraph)

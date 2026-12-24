@@ -78,5 +78,8 @@ ACTIONS_MAP_REMAP[ACTIONS.USE_WEREFORM_SKILL.code] = function(act, targetpos)
     if not (stu and stu:IsActivated("woodie_curse_goose_mastery")) then return nil end
     if not CanFlyTo(doer, targetpos) then return nil end
 
-    return BufferedAction(doer, nil, ACTIONS.USE_WEREFORM_SKILL_MAP, act.invobject, targetpos)
+    local flight = BufferedAction(doer, nil, ACTIONS.USE_WEREFORM_SKILL_MAP, act.invobject, targetpos)
+    -- Vanilla's Weregoose shows the text of the random flight for every action.
+    flight.GetActionString = function() return UseWereFormSkillMap.str, true end
+    return flight
 end
