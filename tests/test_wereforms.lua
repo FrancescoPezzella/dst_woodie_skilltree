@@ -59,6 +59,29 @@ T["the map shows that you choose the destination"] = function()
     assert_equal(overridden, true, "without a target name")
 end
 
+T["the map flight also works with a controller"] = function()
+    for _, case in ipairs({
+        { true, true, "woodie_curse_goose_mastery" },
+        { false, true, "woodie_curse_epic_goose" },
+        { false, false, "woodie_curse_goose_mastery" },
+    }) do
+        local offered, on_map, skill = unpack(case)
+        local goose = new_goose(skill)
+        goose.checkingmapactions = on_map
+        goose.components.playercontroller = { isclientcontrollerattached = true }
+        local picker = { inst = goose, GetRightClickActions = function() return {} end }
+        function picker:SortActionList(actions, pos)
+            local t = {}
+            for i, action in ipairs(actions) do t[i] = BufferedAction(self.inst, nil, action, nil, pos) end
+            return t
+        end
+        component_hooks.playeractionpicker(picker)
+        local actions = picker:GetRightClickActions(Vector3(0, 0, 0))
+        assert_equal(actions[1] ~= nil and actions[1].action == ACTIONS.USE_WEREFORM_SKILL, offered,
+            skill .. (on_map and " on the map" or " outside the map"))
+    end
+end
+
 T["the map flight has an animation on server and client"] = function()
     for _, stategraph in ipairs({ "wilson", "wilson_client" }) do
         assert(action_handlers[stategraph][ACTIONS.USE_WEREFORM_SKILL_MAP], "no handler in " .. stategraph)

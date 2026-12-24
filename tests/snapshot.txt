@@ -18,6 +18,7 @@ prefab log
 prefab lucy
 prefab woodcarvedhat
 prefab woodie
+component playeractionpicker
 component repairable
 class widgets/itemtile
 # Events
