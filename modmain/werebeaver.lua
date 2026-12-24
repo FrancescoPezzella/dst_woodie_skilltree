@@ -14,7 +14,6 @@ STRINGS.SKILLTREE.WOODIE.WOODIE_CURSE_BEAVER_3_DESC = "Chop, mine and break hard
 TUNING.SKILLS.WOODIE.BEAVER_LAZY_FORAGE_RANGE      = 4
 TUNING.SKILLS.WOODIE.BEAVER_LAZY_FORAGE_PERIOD     = 0.33
 TUNING.SKILLS.WOODIE.BEAVER_LAZY_FORAGE_SPEED_MULT = 125 / 110
--- Intended: this also doubles the damage of the shockwave.
 TUNING.SKILLS.WOODIE.BEAVER_BITE_DAMAGE_MULT       = 2
 
 ----------------------------------------------------------------------------------
@@ -98,6 +97,7 @@ end
 
 ----------------------------------------------------------------------------------
 
+-- Intended: the shockwave also deals double damage, through BEAVER_BITE_DAMAGE_MULT.
 TUNING.SKILLS.WOODIE.BEAVER_SHOCKWAVE_RADIUS_MULT = 2
 
 local function DoubleBeaverShockwaveRadii(gp)

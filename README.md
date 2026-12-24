@@ -25,7 +25,7 @@ These three skills unlock from top to bottom.
 
 | Skill | Base game | This mod |
 |---|---|---|
-| **Safe-r Transformation** | - | **New.** When you turn back into a human, nearby mobs stop targeting you for 3 seconds. This starts with the animation, so you are safe while turning back. |
+| **Safe-r Transformation** | - | **New.** When you start turning back into a human, nearby mobs stop targeting you for 3 seconds. |
 | **Water-Repellent Transformations** | The Weregoose II, only for the Weregoose | Completely waterproof in every were-form. |
 | **Transformation Timer** | Three skills (I, II and III) | One skill with the effect of the old III. |
 
@@ -35,8 +35,8 @@ These three skills unlock from top to bottom.
 |---|---|---|
 | **The Werebeaver I** | Mine faster | Mine **and** chop faster (the old I and II combined). |
 | **The Werebeaver II** | Chop faster | **New effect.** Move about 14% faster and automatically pick up items on the ground around you. |
-| **The Werebeaver III** | Chop, mine and break hard materials | Same, and your bite deals double damage. This also doubles the damage of the shockwave. |
-| **Werebeaver Mastery** | Shockwave with a radius of 8, only deals damage up close | Shockwave with a radius of 16, deals damage across the full radius. |
+| **The Werebeaver III** | Chop, mine and break hard materials | Same, and your bite deals double damage. |
+| **Werebeaver Mastery** | Shockwave with a radius of 8, only deals damage up close | Shockwave with a radius of 16, deals double damage across the full radius. |
 
 ### Weremoose
 
