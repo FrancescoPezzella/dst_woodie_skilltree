@@ -2,7 +2,7 @@
 
 A mod for Don't Starve Together that reworks Woodie's skill tree. This page lists everything that differs from the base game.
 
-**Status:** in development, not on the Steam Workshop yet.
+**Status:** in alpha, available on the [Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3862590881).
 
 ## At a glance
 
