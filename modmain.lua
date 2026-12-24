@@ -50,10 +50,11 @@ STRINGS.SKILLTREE.WOODIE.WOODIE_HUMAN_LUCY_UTILITY_DESC  =
 
 ----------------------------------------------------------------------------------
 
+-- FindItems and not FindItem: only the former also looks at equipped items.
 local function GetOwnerLucy(inst)
-    return inst.components.inventory and inst.components.inventory:FindItem(function(item)
+    return inst.components.inventory and inst.components.inventory:FindItems(function(item)
         return item.prefab == "lucy"
-    end)
+    end)[1]
 end
 
 local function RefreshLucyCombat(lucy)
@@ -111,9 +112,12 @@ end
 AddPrefabPostInit("woodie", function(inst)
     if not GLOBAL.TheWorld.ismastersim then return end
 
-    inst:ListenForEvent("woodie_lucy_skill_changed", function(inst)
+    local function RefreshOwnedLucy(inst)
         RefreshLucyCombat(GetOwnerLucy(inst))
-    end)
+    end
+    inst:ListenForEvent("woodie_lucy_skill_changed", RefreshOwnedLucy)
+    -- The inventory loads before the skills do.
+    inst:ListenForEvent("ms_skilltreeinitialized", RefreshOwnedLucy)
 
     inst:ListenForEvent("finishedwork", OnWoodieFinishedWork)
 end)
