@@ -15,26 +15,14 @@ Assets = {
     Asset("ATLAS", "images/werebeaver_run.xml"),
 }
 
+modimport("modmain/lumberjack")
+
 local STRINGS             = GLOBAL.STRINGS
 local EQUIPSLOTS          = GLOBAL.EQUIPSLOTS
 local ACTIONS             = GLOBAL.ACTIONS
 local TUNING              = GLOBAL.TUNING
 local FindPickupableItem  = GLOBAL.FindPickupableItem
 local SpawnPrefab         = GLOBAL.SpawnPrefab
-
-----------------------------------------------------------------------------------
--- Lumberjack (human) branch rework
-----------------------------------------------------------------------------------
-
-TUNING.SKILLS.WOODIE.QUICKPICK_TIMEOUT[1] = 0.55
-
-STRINGS.SKILLTREE.WOODIE.WOODIE_HUMAN_QUICKPICKER_TITLE = "Quick Picker"
-STRINGS.SKILLTREE.WOODIE.WOODIE_HUMAN_QUICKPICKER_DESC  = "Collect stuff much faster."
-
-STRINGS.SKILLTREE.WOODIE.WOODIE_HUMAN_TREEGUARD_TITLE = "Treeguard Feller"
-STRINGS.SKILLTREE.WOODIE.WOODIE_HUMAN_TREEGUARD_DESC  = "Deal twice as much damage to Treeguards."
-
-STRINGS.SKILLTREE.WOODIE.WOODIE_HUMAN_TREEGUARD_MAX_TITLE = "Treeguard Feller II"
 
 STRINGS.SKILLTREE.WOODIE.WOODIE_HUMAN_LUCY_REVENGE_TITLE = "Improved Shovel"
 STRINGS.SKILLTREE.WOODIE.WOODIE_HUMAN_LUCY_REVENGE_DESC  =
