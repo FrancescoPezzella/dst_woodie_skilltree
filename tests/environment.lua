@@ -30,6 +30,7 @@ local function VanillaFunction(path, header)
 end
 
 -- Game helper functions -------------------------------------------------------------
+function math.clamp(v, min, max) return math.max(min, math.min(max, v)) end
 function table.contains(t, v)
     for _, x in pairs(t) do if x == v then return true end end
     return false
@@ -68,10 +69,9 @@ end
 -- Game globals ----------------------------------------------------------------------
 TWOPI             = 2 * math.pi
 EQUIPSLOTS        = { HANDS = "hands" }
-MATERIALS         = {}
 ACTIONS_MAP_REMAP = {}
 ACTIONS           = {}
-for _, id in ipairs({ "CHOP", "MINE", "DIG", "HAMMER", "NET", "USE_WEREFORM_SKILL" }) do
+for _, id in ipairs({ "CHOP", "MINE", "DIG", "HAMMER", "NET", "REPAIR", "USE_WEREFORM_SKILL" }) do
     ACTIONS[id] = { id = id, code = id }
 end
 WALKABLEPLATFORM_TAGS = { "walkableplatform" }
@@ -86,7 +86,12 @@ TheGenericKV = { GetKV = function(_, k) return kv[k] end }
 function Action(t) return t or {} end
 function ActionHandler(action, state) return { action = action, state = state } end
 function BufferedAction(doer, target, action, invobject, pos)
-    return { doer = doer, target = target, action = action, invobject = invobject, pos = pos }
+    local act = { doer = doer, target = target, action = action, invobject = invobject, pos = pos }
+    function act:GetActionString()
+        if self.doer.ActionStringOverride then return self.doer:ActionStringOverride(self) end
+        return self.action.str
+    end
+    return act
 end
 function net_tinybyte(inst, _, dirty)
     local value = 0
@@ -129,6 +134,24 @@ Load(VanillaFunction("scripts/components/inventory.lua", "function Inventory:Fin
 SetUpGroundPounder = Load(
     VanillaFunction("scripts/prefabs/woodie.lua", "local function SetUpGroundPounder(") .. "return SetUpGroundPounder",
     "woodie.lua")()
+Combat = {}
+for _, name in ipairs({ "SetShouldAvoidAggro", "RemoveShouldAvoidAggro", "ShouldAggro" }) do
+    Load(VanillaFunction("scripts/components/combat.lua", "function Combat:" .. name .. "("), "combat.lua")()
+end
+do
+    local source = read_vanilla("scripts/constants.lua"):gsub("\r\n", "\n")
+    Load(source:match("\nMATERIALS =\n(%b{})"):gsub("^", "MATERIALS = "), "constants.lua")()
+    source = read_vanilla("scripts/componentactions.lua"):gsub("\r\n", "\n")
+    local start = assert(source:find("\n        repairer = function(inst, doer, target, actions, right)\n", 1, true))
+    local _, stop = source:find("\n        end,\n", start, true)
+    RepairerActions = Load("return {" .. source:sub(start, stop) .. "}", "componentactions.lua")().repairer
+end
+function ProfileStatsSet() end
+
+-- The mod keeps references to these, so tests replace what is behind them.
+fake = {}
+function FindPickupableItem(...) return fake.FindPickupableItem(...) end
+function SpawnPrefab(...) return fake.SpawnPrefab(...) end
 
 -- Other characters' trees are not part of this mod.
 for name in read_vanilla("scripts/prefabs/skilltree_defs.lua"):gmatch('\n    "([%w_]+)",') do
@@ -257,13 +280,24 @@ function new_entity(prefab)
     function inst:AddTag(t) self.tags[t] = true end
     function inst:RemoveTag(t) self.tags[t] = nil end
     function inst:HasTag(t) return self.tags[t] == true end
+    function inst:HasAnyTag(...)
+        for _, t in ipairs({ ... }) do if self.tags[t] then return true end end
+        return false
+    end
+    function inst:AddComponent_Combat(target)
+        self.components.combat = setmetatable({
+            inst = self, target = target,
+            TargetIs = function(c, other) return c.target == other end,
+            DropTarget = function(c) c.target = nil end,
+        }, { __index = Combat })
+    end
     function inst:IsValid() return true end
     function inst:Remove() end
     function inst:AddComponent(name) self.components[name] = require("components/" .. name)(self) end
     return inst
 end
 
-local function apply_hooks(inst)
+function apply_hooks(inst)
     for _, fn in ipairs(hooks[inst.prefab] or {}) do fn(inst) end
     return inst
 end
@@ -276,6 +310,7 @@ function new_woodie(...)
     for _, form in ipairs({ "Werebeaver", "Weremoose", "Weregoose" }) do
         w["Is" .. form] = function() return w.form == form end
     end
+    w.SetUpGroundPounder = SetUpGroundPounder
     w.components.skilltreeupdater = { IsActivated = function(_, id) return w.skills[id] == true end }
     w.components.inventory = setmetatable({
         itemslots = {}, equipslots = {},

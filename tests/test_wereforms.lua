@@ -60,6 +60,7 @@ end
 T["the shockwave hits everything up to 16 units"] = function()
     local beaver = new_woodie("woodie_curse_epic_beaver")
     beaver.components.locomotor = { RemoveExternalSpeedMultiplier = function() end }
+    beaver.components.health = { IsDead = function() return false end }
     beaver.components.combat = {
         externaldamagemultipliers = { RemoveModifier = function() end },
         EnableAreaDamage = function() end,
@@ -70,7 +71,7 @@ T["the shockwave hits everything up to 16 units"] = function()
     beaver.components.moisture = { SetInherentWaterproofness = function() end }
     beaver.GetPosition = function() return Vector3(0, 0, 0) end
     beaver:AddComponent("groundpounder")
-    SetUpGroundPounder(beaver)
+    beaver:SetUpGroundPounder()
     beaver.form = "Werebeaver"
     beaver:PushEvent("weremodedirty")
 
@@ -95,7 +96,7 @@ T["the shockwave hits everything up to 16 units"] = function()
         end
         return found
     end }
-    SpawnPrefab = function()
+    fake.SpawnPrefab = function()
         return { Transform = { SetPosition = function() end, SetScale = function() end } }
     end
 
