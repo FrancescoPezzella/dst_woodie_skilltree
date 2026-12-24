@@ -302,6 +302,8 @@ local function DoubleBeaverShockwaveRadii(inst)
 
     gp.initialRadius = gp.initialRadius * TUNING.SKILLS.WOODIE.BEAVER_SHOCKWAVE_RADIUS_MULT
     gp.radiusStepDistance = gp.radiusStepDistance * TUNING.SKILLS.WOODIE.BEAVER_SHOCKWAVE_RADIUS_MULT
+    -- The rings only touch each other if their width scales along with their spacing.
+    gp.ringWidth = gp.ringWidth * TUNING.SKILLS.WOODIE.BEAVER_SHOCKWAVE_RADIUS_MULT
     gp.damageRings = gp.destructionRings
 end
 
