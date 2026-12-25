@@ -88,7 +88,11 @@ Both skills keep their original effect and now also let you transform Lucy.
 - The transformation is permanent. You only lose it when Lucy turns back into a regular Axe.
 - Nightmare Lucy has a dark purple tint and Enlightened Lucy a pale blue one.
 
-## Planned
+## Planned/To be done
 
 - **New visuals** for Nightmare Lucy and Enlightened Lucy, to replace the colour tints.
 - **New abilities** for Shadow Wrangler and Lunar Renegade. What they will do has not been decided yet.
+- https://steamcommunity.com/sharedfiles/filedetails/?id=2800660163 - replace Water-Repellent Transformations with this skill? Make Water-Repellant a Weregoose skill once again, so Tier II is just old Tier II + Tier III combined (Occasionally dodge an attack and become completely waterproof in Weregoose form). Would buff Weregoose, who is arguably the weakest and add a really cool skill as part of this skill tree.
+- **Expand Lucy Skill Tree* it feels a bit left behind, just an inferior version of the Werebeaver for now.
+  - Lucy the Pickaxe -> Lucy the Pick-Hammer: Also gain the ability to hammer at a normal rate.
+  - Lucy the Spear-rang -> Lucy gains a new ability with right-click (like Wigfrid's special spear) throwing her out like a Boomerrang, but in a straight line; affects all enemies in path, must be caught by Woodie or he will be damaged and it will drop on ground (high risk, high reward?).
